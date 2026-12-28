@@ -1,3 +1,8 @@
 # רק מה ששונה מברירות המחדל
 image: orders-api:1.1.2
 replicas: 3
+secretName: orders-db
+env:
+  PGHOST: db
+  PGUSER: orders
+  PGDATABASE: orders
