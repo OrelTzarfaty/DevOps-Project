@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:18.7-alpine3.24
+    environment:
+      POSTGRES_USER: orders
+      POSTGRES_PASSWORD: ${DB_PASSWORD}   # מגיע מ-.env
+    volumes:
+      - db-data:/var/lib/postgresql       # הנתונים נשמרים מחוץ ל-container
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "orders"]
+      interval: 5s
+  api:
+    build: ./orders-api
+    environment:
+      PGHOST: db
+      PGUSER: orders
+      PGPASSWORD: ${DB_PASSWORD}
+      PGDATABASE: orders
+    depends_on:
+      db:
+        condition: service_healthy
+
+  front:
+    build: ./front
+    ports:
+      - "8090:8080"        # הכניסה היחידה מהמחשב למערכת
+    depends_on:
+      - api
+
+volumes:
+  db-data:

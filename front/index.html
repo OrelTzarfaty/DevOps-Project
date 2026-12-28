@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LaunchPad Orders</title>
+</head>
+<body>
+  <h1>Orders</h1>
+  <ul id="orders"></ul>
+  <script>
+    async function load() {
+      const list = document.getElementById('orders');
+      // כתובת יחסית: הדפדפן פונה ל-nginx, והוא מעביר ל-api
+      const res = await fetch('/api/orders');
+      if (!res.ok) {
+        list.textContent = `Error: ${res.status}`;
+        return;
+      }
+      for (const order of await res.json()) {
+        const li = document.createElement('li');
+        li.textContent = `${order.id}: ${order.item}`;
+        list.append(li);
+      }
+    }
+    load();
+  </script>
+</body>
+</html>
