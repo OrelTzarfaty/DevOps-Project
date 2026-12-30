@@ -1,5 +1,5 @@
 # רק מה ששונה מברירות המחדל
-image: orders-api:1.1.2
+image: orders-api:1.2.0
 replicas: 3
 secretName: orders-db
 env:
